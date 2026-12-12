@@ -31,13 +31,51 @@
     <div class="card">
       <ul class="list-group">
         <% for (let i = 0; i < notes.length; i++) { %>
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <span><%= notes[i].title %></span>
-            <div>
-              <button class="btn btn-primary" data-type="edit" data-id="<%= notes[i].id %>" data-title="<%= notes[i].title %>">Редактировать</button>
-              <button class="btn btn-danger" data-type="remove" data-id="<%= notes[i].id %>">&times;</button>
-            </div>
-          </li>
+          
+<li class="list-group-item d-flex justify-content-between align-items-center">
+  <span class="note__title"><%= notes[i].title %></span>
+
+  <input
+    type="text"
+    class="form-control d-none note__input"
+    value="<%= notes[i].title %>"
+  >
+
+  <div>
+    <button
+      class="btn btn-primary"
+      data-type="edit"
+      data-id="<%= notes[i].id %>"
+    >
+      Обновить
+    </button>
+
+    <button
+      class="btn btn-success d-none"
+      data-type="save"
+      data-id="<%= notes[i].id %>"
+    >
+      Сохранить
+    </button>
+
+    <button
+      class="btn btn-secondary d-none"
+      data-type="cancel"
+    >
+      Отменить
+    </button>
+
+    <button
+      class="btn btn-danger"
+      data-type="remove"
+      data-id="<%= notes[i].id %>"
+    >
+      &times;
+    </button>
+  </div>
+</li>
+
+
         <% } %>
       </ul>
     </div>
